@@ -1,0 +1,19 @@
+D 0x4000 0x4010 cabecera "AB", INIT = 0x4010 y ceros
+F 0x4000 2,w1,12
+B 0x4010 ===== ARRANQUE DEL CARTUCHO =====
+B 0x4010 El cartucho solo hace de disquete: ensena la pantalla de carga, espera una tecla y copia el juego, que es un programa de 64 KB de RAM.
+L 0x4010 init
+C 0x4010 colores a cero antes de cambiar de pantalla: texto...
+C 0x4014 fondo...
+C 0x4017 y borde
+C 0x401A SCREEN 2
+C 0x401D la pantalla de carga...
+C 0x4020 a 0x9000, donde la esperaba el programa original
+C 0x4023 12.409 bytes
+C 0x4028 la pinta
+C 0x402B y espera a que se pulse una tecla
+C 0x402E el montador...
+C 0x4031 a 0xF87F, encima de los textos de las teclas de funcion
+C 0x4034 208 bytes
+C 0x4039 ya no se vuelve al cartucho ni a la BIOS
+D 0x403C 0x4040 firma "JaM!": quien monto este cartucho dejo aqui su firma; ninguna instruccion la lee

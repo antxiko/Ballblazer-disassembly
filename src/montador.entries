@@ -1,0 +1,2 @@
+0xF87F   # la cabecera lo copia aqui y salta (0x4039)
+0xF928   # sin uso: entera y con su ret, detras del ret de 0xF927; nadie la llama

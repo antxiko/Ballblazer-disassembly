@@ -1,0 +1,32 @@
+B 0xF87F ===== EL MONTADOR =====
+B 0xF87F Pasa los bancos del cartucho a la RAM y salta al juego. Banco 2 a 0x4000, banco 3 a 0x0000 y banco 1 a 0x8000. Los bancos se eligen
+B 0xF87F escribiendo en 0x6000 (mapper ASCII de 16 KB) y siempre se ven en 0x4000-0x7FFF.
+L 0xF87F montador
+C 0xF880 la pila, debajo de las variables del sistema
+C 0xF883 subranuras: la pagina 0 y la 1, en la misma que la 2 y la 3
+C 0xF889 se puede escribir en 0x4001?
+C 0xF88E en un cartucho no
+C 0xF88F si es RAM, por el camino de 0xF8F0
+C 0xF891 banco 2, a la pagina 2 de momento
+C 0xF8A1 en que ranura esta cada pagina
+C 0xF8A5 la de la pagina 2, tambien para la 1
+C 0xF8AA la guarda para despues
+C 0xF8AD desde aqui la pagina 1 es RAM
+C 0xF8AF y el banco 2 baja a su sitio
+C 0xF8BB otra vez el cartucho
+C 0xF8BD banco 0
+C 0xF8C3 la pagina 0 deja de ser la BIOS: la RAM de la pagina 3
+C 0xF8CD banco 3 a 0x0000 y banco 1 a 0x8000
+C 0xF8D0 el banco 1 se copia por segunda vez: la rutina anterior acaba en esta
+C 0xF8D3 y para jugar, las cuatro paginas de RAM
+C 0xF8E5 solo se escribe
+C 0xF8ED a jugar
+L 0xF8F0 si_hay_ram_en_la_pagina_1 Con un mapeador de memoria: cambia la pagina del puerto FC
+L 0xF907 banco_3_a_0
+L 0xF917 banco_1_a_8000
+L 0xF928 copia_a_c000_sin_uso Nadie la llama: 12 KB del banco que haya, a 0xC000
+L 0xF934 subranuras
+C 0xF937 el registro de subranuras se lee al reves
+C 0xF938 las de las paginas 2 y 3
+C 0xF93B y las mismas para la 0 y la 1
+D 0xF944 0xF94F montador_vars Tres copias del registro de ranuras (0xF944, 0xF945 y 0xF946) y ceros

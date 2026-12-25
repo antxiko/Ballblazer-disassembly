@@ -1,0 +1,1 @@
+0x9000   # la cabecera lo copia aqui y lo llama (0x4028)

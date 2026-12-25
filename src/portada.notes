@@ -1,0 +1,25 @@
+B 0x9000 ===== LA PANTALLA DE CARGA =====
+B 0x9000 El rotulo LUCASFILM GAMES, sin comprimir. La rutina averigua donde esta cargada: llama a un ret y mira que direccion dejo en la pila.
+L 0x9000 pinta_la_portada
+C 0x9000 un gancho del sistema, que es un ret
+C 0x9003 la direccion de vuelta sigue en la pila
+C 0x9005 0x9003
+C 0x9006 mas 0x76: 0x9079, los patrones
+C 0x900A colores 0x1800 mas alla
+C 0x900D ocho pasadas, una por linea de letra
+C 0x9010 patrones en la VRAM
+C 0x9013 y colores en 0x2000
+C 0x9016 de letra en letra
+L 0x901A una_pasada
+C 0x9021 768 letras
+L 0x9024 una_letra
+C 0x9026 el patron
+C 0x902A de los patrones a los colores
+C 0x9031 el color
+C 0x9039 la letra siguiente
+C 0x9049 la linea siguiente
+D 0x9053 0x9079 restos_de_codigo Ordenes de otra rutina parecida, cortadas a la mitad: `ld a,20 / push hl / ld de,1800...` pinta sprites o letras de otra pantalla. Detras de un ret y sin entrada
+D 0x9079 0xA879 portada_patrones 768 letras de 8 lineas
+F 0x9079 8
+D 0xA879 0xC079 portada_colores Sus colores
+F 0xA879 8

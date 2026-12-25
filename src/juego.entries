@@ -1,0 +1,13 @@
+0x0100   # el montador salta aqui con los 64 KB de RAM puestos (0xF8ED)
+0x18B2   # gancho de la interrupcion: jp 0x18B2 en 0x0038 (0x1888-0x188F)
+0x1CDA   # valor de 0x18DF (0x1D5B)
+0x19E9   # valor de 0x18DF (0x18A2)
+0x091E   # se comprueba
+0x0B0B   # se comprueba
+0x10F8 # call 09C2
+0x1864   # 0x15BB la mete en la pila (ld hl,1864 / push hl) y el ret de 0x15BF vuelve a ella
+0x186A   # codigo muerto: quinto efecto de sonido, entero y con su ret; ningun call, jp ni palabra apunta a el
+0x2F86   # codigo muerto: sigue al ret de 0x2F85, y sus jp van a 0x2FC0 y 0x2A04
+0x2FC7   # codigo muerto: la pareja del anterior para la nave 2, tras el ret de 0x2FC6
+0xBC00   # el cargador de la cinta entra aqui (cabecera BLOAD de BB.COM: 0xBC00); en el cartucho no se ejecuta
+0xBC29   # interrupcion que instala 0xBC20
